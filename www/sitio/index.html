@@ -57,7 +57,24 @@ nav .r span{padding:0 14px;font-size:13px}nav .r i{width:40px}
 nav.scr{background:rgba(6,11,35,.82);backdrop-filter:blur(12px)}
 nav.on{background:rgba(242,241,237,.9);backdrop-filter:blur(12px);color:var(--ink);box-shadow:0 1px 0 var(--line)}
 nav.on .lt{opacity:0}nav.on .dk{opacity:1}
-@media(max-width:860px){nav ul{display:none}nav{grid-template-columns:1fr auto}}
+nav .nr{justify-self:end;display:flex;align-items:center;gap:20px}
+nav .pm{display:inline-flex;align-items:center;gap:6px;font:400 11px "Geist Mono",monospace;text-transform:uppercase;letter-spacing:.04em;opacity:.75;padding:8px 0}
+nav .pm:hover{opacity:1}nav .pm svg{width:13px;height:13px}
+nav .bg{display:none;width:44px;height:40px;border:0;background:none;color:inherit;cursor:pointer;position:relative;padding:0}
+nav .bg span{position:absolute;left:11px;right:11px;height:1.5px;background:currentColor;transition:transform .3s,top .3s}
+nav .bg span:first-child{top:15px}nav .bg span:last-child{top:24px}
+body.mmo nav .bg span:first-child{top:19.5px;transform:rotate(45deg)}body.mmo nav .bg span:last-child{top:19.5px;transform:rotate(-45deg)}
+#mm{position:fixed;inset:0;z-index:49;background:var(--navy);color:#fff;display:flex;flex-direction:column;justify-content:space-between;padding:110px var(--g) 36px;opacity:0;transition:opacity .3s}
+#mm[hidden]{display:none}body.mmo #mm{opacity:1}
+#mm ul{list-style:none;margin:0;padding:0}
+#mm li{border-bottom:1px solid rgba(255,255,255,.12)}
+#mm li a{display:flex;align-items:baseline;gap:16px;padding:18px 0;font:800 clamp(24px,7vw,34px)/1.1 Unbounded,sans-serif;letter-spacing:-.01em;text-transform:uppercase}
+#mm li b{font:500 11px "Geist Mono",monospace;color:var(--mint)}
+#mm .mmf{display:flex;flex-direction:column;gap:22px;align-items:flex-start}
+#mm .pmb{font:400 12px "Geist Mono",monospace;text-transform:uppercase;opacity:.7}
+body.mmo{overflow:hidden}body.mmo nav{background:transparent!important;color:#fff!important;box-shadow:none!important;backdrop-filter:none!important}body.mmo nav .lg{color:#fff;--lm:var(--mint);opacity:1;transform:none}
+@media(max-width:860px){nav ul{display:none}nav{grid-template-columns:1fr auto}nav .pm{display:none}nav .bg{display:block}nav .nr{gap:6px}}
+@media(max-width:400px){nav .r span{padding:0 10px;font-size:12px}}
 
 /* hero */
 .hero{height:100vh;height:100svh;position:relative;background:var(--navy);color:#fff}
@@ -102,7 +119,7 @@ nav.on .lt{opacity:0}nav.on .dk{opacity:1}
 .band .A b{font-weight:400;color:var(--ink)}
 
 /* disciplines horizontal */
-.dis{height:360vh;position:relative;margin-top:var(--sec)}
+.dis{height:360vh;position:relative;margin-top:clamp(24px,4vw,56px)}
 .dis .st{display:flex;flex-direction:column;justify-content:center;gap:28px;padding-top:64px}
 .dis .head{display:flex;justify-content:space-between;align-items:end;gap:24px;flex-wrap:wrap}
 .dis h2{font-size:calc(clamp(44px,6vw,96px) * var(--fz,1))}
@@ -139,7 +156,7 @@ nav.on .lt{opacity:0}nav.on .dk{opacity:1}
 @media(max-width:860px){.day .st{grid-template-columns:1fr;align-content:center;gap:8px;padding:88px var(--g) 24px}.clk{width:min(62vw,28vh)}.day h2{font-size:36px;margin:6px 0 12px}.ev li{padding:6px 0;font-size:14px}}
 
 /* comunidad collage */
-.col{position:relative;height:250vh;background:var(--bg);overflow:clip}
+.col{position:relative;height:210vh;background:var(--bg);overflow:clip}
 .col .st{display:grid;place-items:center;text-align:center;padding:0 var(--g);z-index:2;pointer-events:none}
 .col .ct{max-width:min(560px,38vw);pointer-events:auto;position:relative;z-index:3}
 .col .ct .mono{color:var(--mut)}
@@ -207,7 +224,7 @@ nav.on .lt{opacity:0}nav.on .dk{opacity:1}
 .stp.on{opacity:1}
 .stp h3{font:400 calc(clamp(44px,5.4vw,88px) * var(--fz,1))/.9 var(--fd);letter-spacing:var(--fls,0);text-transform:uppercase}
 .stp p{color:var(--mut);max-width:420px}
-@media(max-width:860px){.app .grid{grid-template-columns:1fr}.pw{height:auto;top:64px;padding:20px 0;background:#E9E8E3;z-index:2}.phone{width:280px;height:591px;--k:.56;margin:-130px -61px;box-shadow:0 0 0 6px var(--ink)}.steps{padding:0 0 14vh}.stp{min-height:56vh}}
+@media(max-width:860px){.app .grid{grid-template-columns:1fr}.pw{height:auto;top:64px;padding:14px 0 18px;background:#E9E8E3;z-index:2}.phone{width:280px;height:591px;--k:.46;margin:-160px -76px;box-shadow:0 0 0 7px var(--ink)}.steps{padding:12px 0 12vh}.stp{min-height:48vh;justify-content:flex-start;padding-top:8px}.stp h3{font-size:34px}}
 
 /* glass cta (team) */
 .team{position:relative;min-height:110vh;display:grid;place-items:center;overflow:hidden;padding:var(--sec) var(--g)}
@@ -311,8 +328,16 @@ footer .word svg{display:block;width:min(100%,780px);height:auto;margin:0 auto}
 <nav id="nav">
   <a href="#top" class="lg" aria-label="Majahua Fitness Industry, inicio"><svg viewBox="0 0 1232.87 360.45" role="img" aria-hidden="true"><use href="#mjlogo"/></svg></a>
   <ul><li><a href="#entrena">Entrena</a></li><li><a href="#horarios">Horarios</a></li><li><a href="#membresias">Membresías</a></li><li><a href="#app">Mi Majahua</a></li><li><a href="#faq">FAQ</a></li></ul>
-  <a class="btn r" href="#visita"><span>Agenda tu visita</span><i><svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M4 12L12 4M6 4h6v6"/></svg></i></a>
+  <div class="nr">
+    <a class="pm" href="/" title="Volver al menú de la propuesta"><svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M10 3L5 8l5 5"/></svg>Menú</a>
+    <a class="btn r" href="#visita"><span>Agenda tu visita</span><i><svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M4 12L12 4M6 4h6v6"/></svg></i></a>
+    <button class="bg" id="bgb" aria-label="Abrir menú" aria-expanded="false" aria-controls="mm"><span></span><span></span></button>
+  </div>
 </nav>
+<div id="mm" hidden>
+  <ul><li><a href="#entrena"><b>01</b>Entrena</a></li><li><a href="#horarios"><b>02</b>Horarios</a></li><li><a href="#membresias"><b>03</b>Membresías</a></li><li><a href="#app"><b>04</b>Mi Majahua</a></li><li><a href="#faq"><b>05</b>Preguntas frecuentes</a></li></ul>
+  <div class="mmf"><a class="btn" href="#visita"><span>Agenda tu visita</span><i><svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M4 12L12 4M6 4h6v6"/></svg></i></a><a class="pmb" href="/">← Volver al menú de la propuesta</a></div>
+</div>
 
 <header class="hero" id="top">
   <div class="st">
@@ -520,7 +545,11 @@ steps.forEach(s=>so.observe(s));
 const ro=new IntersectionObserver(es=>es.forEach(en=>{if(en.isIntersecting){en.target.classList.add('in');ro.unobserve(en.target)}}),{threshold:.12});
 document.querySelectorAll('.rv').forEach(el=>ro.observe(el));
 }
+
+/* mobile menu */
+{const b=document.getElementById('bgb'),m=document.getElementById('mm');const set=o=>{b.setAttribute('aria-expanded',o);b.setAttribute('aria-label',o?'Cerrar menú':'Abrir menú');if(o){m.hidden=false;requestAnimationFrame(()=>document.body.classList.add('mmo'))}else{document.body.classList.remove('mmo');setTimeout(()=>{if(!document.body.classList.contains('mmo'))m.hidden=true},300)}};
+b.addEventListener('click',()=>set(!document.body.classList.contains('mmo')));m.addEventListener('click',e=>{if(e.target.closest('a'))set(false)});addEventListener('keydown',e=>{if(e.key==='Escape')set(false)});addEventListener('resize',()=>{if(innerWidth>860)set(false)})}
 </script>
-<a href="/" id="mj-menu" style="position:fixed;right:18px;bottom:18px;z-index:2147483647;background:#060B23;color:#fff;font:600 14px/1 Geist,system-ui,sans-serif;padding:12px 18px;border-radius:99px;text-decoration:none;box-shadow:0 8px 24px -8px rgba(6,11,35,.5);border:1px solid rgba(55,210,175,.5)">← Menú</a>
+
 </body>
 </html>
