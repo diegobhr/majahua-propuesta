@@ -1,0 +1,526 @@
+<!DOCTYPE html>
+<html lang="es" class="fE">
+<head>
+<meta charset="utf-8"><meta name="robots" content="noindex, nofollow">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Majahua · Prototipo de homepage</title>
+<meta name="claude:search" content="Prototipo navegable de la nueva página de inicio de un gimnasio con scroll telling y estilo editorial suizo: titulares gigantes en mayúsculas condensadas, retícula de líneas finas con marcas de cruz, etiquetas en monoespaciada, portada con foto que se expande, disciplinas en recorrido horizontal, horarios como reloj, membresías, acceso con QR y preguntas frecuentes. Fondo hueso, negro azulado y acento verde menta.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Unbounded:wght@800&family=Geist:wght@400;500&family=Geist+Mono:wght@400&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:light;--bg:#F2F1ED;--card:#FAFAF8;--ink:#0B0F1E;--navy:#060B23;--mut:#6D6C68;--soft:#A3A29D;--line:#DCDBD6;--mint:#37D2AF;--mintD:#0F7F66;
+--g:clamp(16px,3vw,40px);--sec:clamp(96px,15vh,176px)}
+*{box-sizing:border-box;min-width:0}
+html{scroll-padding-top:64px}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.5 Geist,Inter,system-ui,sans-serif;overflow-x:clip;-webkit-font-smoothing:antialiased}
+h1,h2,.A{font-family:var(--fd),Impact,sans-serif;font-weight:400;text-transform:uppercase;line-height:.9;letter-spacing:var(--fls,0);margin:0}
+h3,h4,p{margin:0}
+a{color:inherit;text-decoration:none}
+img{display:block;max-width:100%}
+.w{padding:0 var(--g)}
+.mono{font:400 11px/1.3 "Geist Mono",ui-monospace,monospace;text-transform:uppercase;letter-spacing:.02em;color:var(--mut)}
+.btn{display:inline-flex;align-items:stretch;height:48px;font:500 14px Geist,sans-serif;cursor:pointer;border:0;padding:0;background:none;color:var(--ink)}
+.btn span{display:flex;align-items:center;padding:0 20px;background:var(--mint);color:var(--navy)}
+.btn i{display:grid;place-items:center;width:48px;background:var(--mint);color:var(--navy);margin-left:2px;transition:transform .3s}
+.btn:hover i{transform:translateX(3px)}
+.btn i svg{width:16px;height:16px}
+.btn.k span,.btn.k i{background:var(--ink);color:#fff}
+a:focus-visible,.btn:focus-visible,summary:focus-visible{outline:2px solid var(--mint);outline-offset:3px}
+.x{position:absolute;width:11px;height:11px;pointer-events:none}
+.x::before,.x::after{content:"";position:absolute;background:var(--mintD)}
+.x::before{left:5px;top:0;width:1px;height:11px}.x::after{top:5px;left:0;height:1px;width:11px}
+.grain{position:fixed;inset:0;z-index:90;pointer-events:none;opacity:.05;background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='160' height='160'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.9' numOctaves='2' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E")}
+
+/* preloader */
+#pre{position:fixed;inset:0;z-index:100;background:var(--bg);display:grid;place-items:center;transition:transform .9s cubic-bezier(.7,0,.2,1)}
+#pre.go{transform:translateY(-100%)}
+#pre div{text-align:center;font-size:14px}
+#pre b{position:absolute;right:var(--g);bottom:var(--g);font:400 calc(clamp(64px,12vw,160px) * var(--fz,1))/.8 var(--fd);letter-spacing:var(--fls,0);font-variant-numeric:tabular-nums}
+
+/* eyebrow */
+.eb{display:inline-flex;align-items:center;gap:12px;font:500 11px/1 "Geist Mono",monospace;text-transform:uppercase;letter-spacing:.08em;margin-bottom:clamp(20px,2.4vw,32px);color:var(--ink)}
+.eb b{font-weight:500;background:var(--mint);color:var(--navy);padding:5px 7px 4px;letter-spacing:.02em}
+.eb i{width:32px;height:1px;background:currentColor;opacity:.35}
+.day .eb,footer .eb,.team .eb{color:#fff}
+/* nav */
+nav{position:fixed;inset:0 0 auto;z-index:50;height:80px;display:grid;grid-template-columns:1fr auto 1fr;align-items:center;padding:0 var(--g);mix-blend-mode:normal;transition:background .35s,color .35s;color:#fff}
+nav .lg{display:block;color:#fff;transition:color .35s,opacity .4s,transform .4s}
+nav .lg svg{display:block;height:38px;width:auto}
+nav.on .lg{color:var(--navy);--lm:var(--mintD)}
+nav.top .lg{opacity:0;transform:translateY(-8px);pointer-events:none}
+nav ul{display:flex;gap:28px;list-style:none;margin:0;padding:0}
+nav ul a{font:400 11px "Geist Mono",monospace;text-transform:uppercase;opacity:.75}
+nav ul a:hover{opacity:1}
+nav .r{justify-self:end;height:40px}
+nav .r span{padding:0 14px;font-size:13px}nav .r i{width:40px}
+nav.scr{background:rgba(6,11,35,.82);backdrop-filter:blur(12px)}
+nav.on{background:rgba(242,241,237,.9);backdrop-filter:blur(12px);color:var(--ink);box-shadow:0 1px 0 var(--line)}
+nav.on .lt{opacity:0}nav.on .dk{opacity:1}
+@media(max-width:860px){nav ul{display:none}nav{grid-template-columns:1fr auto}}
+
+/* hero */
+.hero{height:100vh;height:100svh;position:relative;background:var(--navy);color:#fff}
+.st{position:sticky;top:0;height:100vh;height:100svh;overflow:hidden}
+.ph{position:absolute;inset:0;z-index:0;background:var(--navy);overflow:hidden}
+.ph::before{content:"";position:absolute;inset:0;z-index:1;background:var(--navy);opacity:var(--dk,0);pointer-events:none}
+.ph img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:60% 40%;opacity:0;transform:translateY(var(--py,0)) scale(calc(var(--s,1.08) + var(--kb,0)));transition:opacity 1.4s ease,transform 1.6s cubic-bezier(.2,.8,.2,1),--kb 7s linear}
+.ph img.on{opacity:1;--kb:.06}
+@property --kb{syntax:'<number>';inherits:false;initial-value:0}
+.ph::after{content:"";position:absolute;inset:0;background:linear-gradient(180deg,rgba(6,11,35,.45) 0%,rgba(6,11,35,0) 28%,rgba(6,11,35,.05) 50%,rgba(6,11,35,.82) 100%)}
+.cap{position:absolute;left:0;right:0;bottom:0;padding:0 var(--g) 72px;transform:translateY(var(--cy,0));opacity:var(--co,1)}
+.hero h1{font-size:calc(clamp(52px,9.2vw,150px) * var(--fz,1));line-height:1.06;margin-bottom:28px}
+.hero h1 span{display:block;overflow:hidden;padding-top:.34em;margin-top:-.34em}
+.hero h1 em{display:block;font-style:normal;transform:translateY(110%);transition:transform 1.1s cubic-bezier(.2,.8,.2,1)}
+.ready .hero h1 em{transform:none}
+.ready .hero h1 span:nth-child(2) em{transition-delay:.08s}
+.hero .row{display:grid;grid-template-columns:repeat(12,minmax(0,1fr));gap:var(--g);align-items:end;padding-top:16px;border-top:1px solid rgba(255,255,255,.28)}
+.hero .row .mono{grid-column:1/4;color:rgba(255,255,255,.7)}
+.hero .row p{grid-column:5/9;font-size:15px;color:rgba(255,255,255,.85);max-width:360px}
+.hero .row .btn{grid-column:10/13;justify-self:end}
+
+.hero .row .mono+.mono{grid-column:auto}
+@media(max-width:860px){.hero .row{grid-template-columns:1fr;gap:16px}.hero .row .mono,.hero .row p,.hero .row .btn{grid-column:1/-1;justify-self:start}.hero .tl{top:92px}.hero .tl span+span{display:none}nav .lg svg{height:32px}nav{height:68px}}
+/* about + facts */
+.about{padding-top:var(--sec)}
+.about .grid{display:grid;grid-template-columns:repeat(12,minmax(0,1fr));gap:var(--g)}
+.about .mono,.about .eb{grid-column:1/4;align-self:start;justify-self:start}
+.about p{grid-column:4/13;font:500 clamp(26px,3.6vw,52px)/1.08 Geist;letter-spacing:-.03em}
+.about p span{color:#C9C8C2;transition:color .35s}
+.about p span.on{color:var(--ink)}
+.about p span.on.k{color:var(--mintD)}
+.facts{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));margin-top:clamp(64px,10vh,120px);border-top:1px solid var(--line)}
+.facts div{padding:20px var(--g) 28px 0;border-right:1px solid var(--line);margin-right:var(--g)}
+.facts div:last-child{border:0;margin:0}
+.facts b{display:block;font:400 calc(clamp(48px,6vw,88px) * var(--fz,1))/1 var(--fd);letter-spacing:var(--fls,0)}
+.facts span{display:block;margin-top:10px;font-size:13px;color:var(--mut);max-width:200px}
+@media(max-width:860px){.about .mono,.about .eb,.about p{grid-column:1/-1}.facts{grid-template-columns:1fr 1fr}.facts div:nth-child(2){border:0;margin:0}.facts div:nth-child(-n+2){border-bottom:1px solid var(--line)}}
+
+/* marquee band */
+.band{padding:var(--sec) 0 0;overflow:hidden}
+.band .A{font-size:clamp(80px,17vw,280px);white-space:nowrap;color:#E3E2DC;transform:translateX(var(--mx,0));will-change:transform}
+.band .A b{font-weight:400;color:var(--ink)}
+
+/* disciplines horizontal */
+.dis{height:360vh;position:relative;margin-top:var(--sec)}
+.dis .st{display:flex;flex-direction:column;justify-content:center;gap:28px;padding-top:64px}
+.dis .head{display:flex;justify-content:space-between;align-items:end;gap:24px;flex-wrap:wrap}
+.dis h2{font-size:calc(clamp(44px,6vw,96px) * var(--fz,1))}
+.dis .head p{max-width:340px;color:var(--mut);font-size:15px}
+.trk{display:flex;padding:0 var(--g);will-change:transform}
+.it{flex:none;width:clamp(290px,min(42vw,calc((100svh - 330px)*1.5)),760px);position:relative;border:1px solid var(--line);margin-left:-1px;background:var(--card);padding:14px;display:flex;flex-direction:column;gap:14px}
+.it .x{top:-6px;right:-6px}
+.it .lb{display:flex;justify-content:space-between}
+.it .im{aspect-ratio:3/2;overflow:hidden;background:#E6E5E0}
+.it .im img{width:100%;height:100%;object-fit:cover;filter:grayscale(1);transition:filter .6s,transform .8s}
+.it:hover .im img{filter:none;transform:scale(1.03)}
+.it h3{font:500 clamp(22px,1.9vw,30px)/1.15 Geist;letter-spacing:-.02em}
+.it p{color:var(--mut);font-size:clamp(14px,1.05vw,16px)}
+.it .soon{height:100%;display:grid;place-items:center;background:#E6E5E0;color:var(--ink);font:400 calc(48px * var(--fz,1))/.9 var(--fd);letter-spacing:var(--fls,0);text-transform:uppercase;text-align:center;background-image:repeating-linear-gradient(135deg,transparent 0 11px,rgba(11,15,30,.05) 11px 12px)}
+.prg{margin:0 var(--g);height:1px;background:var(--line)}
+.prg i{display:block;height:1px;background:var(--ink);width:calc(var(--p,0)*100%)}
+
+/* day */
+.day{height:380vh;position:relative;background:var(--navy);color:#fff}
+.day .st{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);align-items:center;gap:var(--g);padding:clamp(96px,14vh,132px) var(--g) clamp(40px,8vh,80px);box-sizing:border-box}
+.clk{position:relative;aspect-ratio:1;width:min(100%,58vh);margin:auto}
+.clk svg{width:100%;height:100%}
+.clk .t{position:absolute;inset:0;display:grid;place-content:center;text-align:center;gap:10px}
+.clk .t b{font:400 calc(clamp(72px,10vw,150px) * var(--fz,1))/.85 var(--fd);letter-spacing:var(--fls,0);font-variant-numeric:tabular-nums}
+.clk .t .mono{color:var(--mint)}
+.day .mono{color:rgba(255,255,255,.5)}
+.day h2{font-size:calc(clamp(40px,min(5.4vw,8.5vh),88px) * var(--fz,1));margin:12px 0 clamp(16px,3vh,28px)}
+.ev{list-style:none;margin:0;padding:0;border-top:1px solid rgba(255,255,255,.14)}
+.ev li{display:grid;grid-template-columns:64px minmax(0,1fr) auto;gap:16px;padding:clamp(5px,1.05vh,11px) 0;border-bottom:1px solid rgba(255,255,255,.14);color:rgba(255,255,255,.38);font-size:15px;transition:color .3s}
+.ev li b{font:400 12px "Geist Mono";padding-top:3px}
+.ev li em{font:400 11px "Geist Mono";text-transform:uppercase;font-style:normal;color:var(--mint);opacity:0}
+.ev li.now{color:#fff}.ev li.now em{opacity:1}
+.ev li.past{color:rgba(255,255,255,.65)}
+@media(max-width:860px){.day .st{grid-template-columns:1fr;align-content:center;gap:8px;padding:88px var(--g) 24px}.clk{width:min(62vw,28vh)}.day h2{font-size:36px;margin:6px 0 12px}.ev li{padding:6px 0;font-size:14px}}
+
+/* comunidad collage */
+.col{position:relative;height:250vh;background:var(--bg);overflow:clip}
+.col .st{display:grid;place-items:center;text-align:center;padding:0 var(--g);z-index:2;pointer-events:none}
+.col .ct{max-width:min(560px,38vw);pointer-events:auto;position:relative;z-index:3}
+.col .ct .mono{color:var(--mut)}
+.col h2{font-size:calc(clamp(40px,5.8vw,104px) * var(--fz,1));line-height:.98;margin:18px 0 22px}
+.col h2 .o{color:transparent;-webkit-text-stroke:1.5px var(--ink)}
+.col .ct p{color:var(--mut);font-size:17px;max-width:400px;margin:0 auto 30px}
+.col .tiles{position:absolute;inset:0;z-index:1}
+.col .tl{position:absolute;margin:0;width:min(var(--w),30vh)!important;overflow:hidden;background:#E3E2DD;will-change:transform;clip-path:polygon(0 0,100% 0,100% calc(100% - 16px),calc(100% - 16px) 100%,0 100%)}
+.col .tl img{width:100%;height:100%;object-fit:cover;display:block;transition:filter .5s,transform .8s cubic-bezier(.2,.8,.2,1)}
+.col .tl.g img{filter:grayscale(1) contrast(1.05)}
+.col .tl:hover img{filter:none;transform:scale(1.05)}
+@media(max-width:860px){.col{height:auto;display:flex;flex-direction:column-reverse;padding:var(--sec) var(--g)}.col .st{position:static;height:auto;padding:0 0 40px}.col .ct{max-width:none}.col .tiles{position:static;display:grid;grid-template-columns:1fr 1fr;gap:10px}.col .tl{position:static;width:auto!important;transform:none!important;aspect-ratio:4/5!important}.col .tl:nth-child(n+5){display:none}}
+/* plans */
+.sec{padding-block:var(--sec)}
+.sh{display:grid;grid-template-columns:repeat(12,minmax(0,1fr));gap:var(--g);align-items:end;margin-bottom:56px}
+.sh .mono,.sh .eb{grid-column:1/4;align-self:start;justify-self:start}
+.sh h2{grid-column:4/10;font-size:calc(clamp(48px,7vw,120px) * var(--fz,1))}
+.sh p{grid-column:10/13;color:var(--mut);font-size:15px}
+@media(max-width:860px){.sh .mono,.sh .eb,.sh h2,.sh p{grid-column:1/-1}}
+.plans{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:16px;align-items:stretch}
+.pl{position:relative;background:var(--card);border:1px solid var(--line);padding:28px;display:flex;flex-direction:column}
+.pl.top{background:var(--navy);border-color:var(--navy);color:#fff}
+.pl .lb{display:flex;justify-content:space-between;align-items:center;height:24px;color:var(--mut)}
+.pl.top .lb{color:rgba(255,255,255,.5)}
+.pl .tag{background:var(--mint);color:var(--navy);padding:4px 8px}
+.pl h3{font:400 calc(clamp(34px,3.2vw,48px) * var(--fz,1))/1.1 var(--fd);letter-spacing:var(--fls,0);text-transform:uppercase;margin:64px 0 6px}
+.pl .ds{color:var(--mut);font-size:15px;margin:0}
+.pl.top .ds{color:rgba(255,255,255,.7)}
+.pl .pr{display:flex;align-items:flex-start;gap:8px;margin:28px 0;padding:22px 0 20px;border-block:1px solid var(--line)}
+.pl.top .pr{border-color:rgba(255,255,255,.16)}
+.pl .pr b{font:400 calc(clamp(64px,6.2vw,100px) * var(--fz,1))/.9 var(--fd);letter-spacing:var(--fls,0)}
+.pl.top .pr b{color:var(--mint)}
+.pl .pr .cur{font:400 calc(22px * var(--fz,1))/1 var(--fd);letter-spacing:var(--fls,0);margin-top:4px}
+.pl .pr .per{font:400 11px/1.5 "Geist Mono";text-transform:uppercase;color:var(--mut);align-self:flex-end;margin:0 0 4px 4px}
+.pl.top .pr .per{color:rgba(255,255,255,.55)}
+.pl ul{list-style:none;margin:0 0 36px;padding:0;flex:1;display:grid;gap:14px;align-content:start}
+.pl li{display:flex;gap:14px;align-items:center;font-size:15px}
+.pl li::before{content:"";flex:none;width:12px;height:6px;border-left:2px solid var(--mintD);border-bottom:2px solid var(--mintD);transform:translateY(-3px) rotate(-45deg)}
+.pl.top li::before{border-color:var(--mint)}
+.pl .btn{width:100%}.pl .btn span{flex:1}
+.fine{margin-top:20px}
+@media(max-width:860px){.plans{grid-template-columns:1fr}.pl h3{margin-top:40px}}
+
+/* app */
+.app{background:#E9E8E3;position:relative}
+.app .grid{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:var(--g)}
+.pw{position:sticky;top:0;height:100vh;height:100svh;display:grid;place-items:center;padding:112px 0 56px;box-sizing:border-box}
+.phone{width:280px;height:591px;flex:none;transform:scale(var(--k,1));transform-origin:center;border-radius:42px;background:#fff;box-shadow:0 0 0 9px var(--ink),0 40px 80px -30px rgba(11,15,30,.4);position:relative;overflow:hidden}
+.phone::before{content:"";position:absolute;top:11px;left:50%;translate:-50% 0;width:80px;height:22px;border-radius:99px;background:var(--ink);z-index:3}
+.sc{position:absolute;inset:0;padding:52px 16px 16px;display:flex;flex-direction:column;gap:8px;opacity:0;translate:0 10px;transition:opacity .5s,translate .5s;font-size:13px}
+.sc.on{opacity:1;translate:0 0}
+.sc h4{font:400 calc(26px * var(--fz,1))/.95 var(--fd);letter-spacing:var(--fls,0);text-transform:uppercase;margin:2px 0 6px}
+.qr{background:var(--bg);padding:14px;aspect-ratio:1}
+.qr svg{width:100%;height:100%}
+.kv{display:flex;justify-content:space-between;padding:9px 0;border-bottom:1px solid var(--line)}
+.kv b{font-weight:500}.kv b.g{color:var(--mintD)}
+.hm{display:grid;grid-template-columns:repeat(7,1fr);gap:3px;margin:4px 0}
+.hm i{aspect-ratio:1;background:#EEEDE9}.hm i.a{background:var(--mint)}.hm i.b{background:#A8E9D9}
+.ex{display:grid;grid-template-columns:minmax(0,1fr) 16px;gap:10px;align-items:center;padding:9px 0;border-bottom:1px solid var(--line)}
+.ex span{display:block;font:400 10px "Geist Mono";color:var(--soft);text-transform:uppercase;margin-top:2px}
+.ex u{width:16px;height:16px;border:1.5px solid var(--line)}
+.ex u.d{background:var(--mint);border-color:var(--mint)}
+.steps{padding:26vh 0}
+.stp{min-height:72vh;display:flex;flex-direction:column;justify-content:center;gap:16px;opacity:.22;transition:opacity .45s}
+.stp.on{opacity:1}
+.stp h3{font:400 calc(clamp(44px,5.4vw,88px) * var(--fz,1))/.9 var(--fd);letter-spacing:var(--fls,0);text-transform:uppercase}
+.stp p{color:var(--mut);max-width:420px}
+@media(max-width:860px){.app .grid{grid-template-columns:1fr}.pw{height:auto;top:64px;padding:20px 0;background:#E9E8E3;z-index:2}.phone{width:280px;height:591px;--k:.56;margin:-130px -61px;box-shadow:0 0 0 6px var(--ink)}.steps{padding:0 0 14vh}.stp{min-height:56vh}}
+
+/* glass cta (team) */
+.team{position:relative;min-height:110vh;display:grid;place-items:center;overflow:hidden;padding:var(--sec) var(--g)}
+.team>img{position:absolute;inset:-10% 0;width:100%;height:120%;object-fit:cover;filter:grayscale(1) blur(var(--bl,0px));transform:translateY(var(--y,0)) scale(1.08)}
+.team::after{content:"";position:absolute;inset:0;background:rgba(11,15,30,.35)}
+.glass{position:relative;z-index:2;display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);width:min(1000px,100%);background:rgba(250,250,248,.14);backdrop-filter:blur(22px) saturate(1.1);-webkit-backdrop-filter:blur(22px);border:1px solid rgba(255,255,255,.22);color:#fff}
+.glass>div{padding:clamp(24px,4vw,48px);display:flex;flex-direction:column;gap:18px}
+.glass .mono{color:rgba(255,255,255,.7)}
+.glass h2{font-size:calc(clamp(40px,4.2vw,68px) * var(--fz,1))}
+.glass p{color:rgba(255,255,255,.82);max-width:380px}
+.glass .im{min-height:340px;padding:0;overflow:hidden}
+.glass .im img{object-position:45% 30%}
+.glass .im img{width:100%;height:100%;object-fit:cover}
+@media(max-width:860px){.glass{grid-template-columns:1fr}}
+
+/* faq */
+.fq{display:grid;grid-template-columns:repeat(12,minmax(0,1fr));gap:var(--g)}
+.fq .mono,.fq .eb{grid-column:1/4;align-self:start;justify-self:start}
+.fq .q{grid-column:4/13;border-top:1px solid var(--ink)}
+details{border-bottom:1px solid var(--line)}
+summary{list-style:none;cursor:pointer;display:grid;grid-template-columns:56px minmax(0,1fr) 20px;gap:16px;align-items:center;padding:22px 0;font:500 clamp(18px,1.8vw,24px)/1.25 Geist;letter-spacing:-.02em}
+summary::-webkit-details-marker{display:none}
+summary small{font:400 11px "Geist Mono";color:var(--soft)}
+summary i{position:relative;width:14px;height:14px;transition:transform .3s}
+summary i::before,summary i::after{content:"";position:absolute;background:var(--ink);left:0;top:6.5px;width:14px;height:1px}
+summary i::after{rotate:90deg}
+details[open] summary i{transform:rotate(45deg)}
+details p{padding:0 0 24px 72px;color:var(--mut);max-width:720px}
+@media(max-width:860px){.fq .mono,.fq .eb,.fq .q{grid-column:1/-1}summary{grid-template-columns:36px minmax(0,1fr) 16px}details p{padding-left:52px}}
+
+/* footer */
+footer{background:var(--navy);color:#fff;padding:var(--sec) 0 0;overflow:hidden}
+footer .cta .mono{color:rgba(255,255,255,.5);margin-bottom:28px}
+footer h2{font-size:calc(clamp(56px,10.5vw,176px) * var(--fz,1));line-height:.98;margin:0}
+footer h2 span{display:block}
+footer h2 span+span{color:var(--mint)}
+footer .cta .row{display:grid;grid-template-columns:repeat(12,minmax(0,1fr));gap:var(--g);align-items:end;margin-top:48px;padding-top:20px;border-top:1px solid rgba(255,255,255,.14)}
+footer .cta .row p{grid-column:1/6;margin:0;font-size:17px;line-height:1.5;color:rgba(255,255,255,.75);max-width:440px}
+footer .cta .row .btn{grid-column:9/13;justify-self:end}
+@media(max-width:860px){footer .cta .row{grid-template-columns:1fr;gap:24px}footer .cta .row p,footer .cta .row .btn{grid-column:1/-1;justify-self:start}}
+footer .cols{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:var(--g);margin-top:96px;padding-top:20px;border-top:1px solid rgba(255,255,255,.14);font-size:14px;color:rgba(255,255,255,.62)}
+footer .cols .mono{color:rgba(255,255,255,.4);margin-bottom:10px}
+footer .word{margin-top:16px;padding:0 var(--g) 76px;color:#fff}
+footer .word svg{display:block;width:min(100%,780px);height:auto;margin:0 auto}
+@media(max-width:860px){footer .cols{grid-template-columns:1fr 1fr}}
+.proto{position:fixed;left:50%;translate:-50% 0;bottom:14px;z-index:60;font:400 10px "Geist Mono";text-transform:uppercase;background:var(--ink);color:#fff;padding:6px 10px}
+
+.rv{opacity:0;translate:0 24px;transition:opacity .9s cubic-bezier(.2,.7,.2,1),translate .9s cubic-bezier(.2,.7,.2,1)}
+.rv.in{opacity:1;translate:0 0}
+@media(prefers-reduced-motion:reduce){*{transition:none!important}.rv{opacity:1;translate:0 0}#pre{display:none}.hero h1 em{transform:none}}
+/* tipos */
+/* tipografías */
+:root{--fd:"Unbounded";--fz:.6;--fls:-.02em}
+.fE{--fd:"Unbounded";--fz:.6;--fls:-.02em}
+.sw.sw2{left:auto;right:16px}
+/* ===== Opción B · degradados ===== */
+.sw{position:fixed;left:16px;bottom:16px;z-index:80;display:flex;background:var(--navy);padding:3px;box-shadow:0 10px 30px -10px rgba(6,11,35,.5)}
+.sw button{font:500 10px/1 "Geist Mono",monospace;text-transform:uppercase;letter-spacing:.06em;color:rgba(255,255,255,.6);background:none;border:0;padding:9px 12px;cursor:pointer}
+.sw button.on{background:var(--mint);color:var(--navy)}
+.vB .gt,.vB .col h2 .o{background:linear-gradient(95deg,#37D2AF 0%,#8FF0D8 55%,#E6FFF8 100%);-webkit-background-clip:text;background-clip:text;color:transparent;-webkit-text-stroke:0}
+.vB .btn:not(.k) span,.vB .btn:not(.k) i{background:linear-gradient(100deg,#37D2AF,#5FE6C6)}
+/* hero */
+.vB .ph::after{background:radial-gradient(80% 60% at 0% 105%,rgba(55,210,175,.42),transparent 65%),radial-gradient(60% 50% at 100% 0%,rgba(27,59,143,.45),transparent 70%),linear-gradient(180deg,rgba(6,11,35,.45) 0%,rgba(6,11,35,0) 28%,rgba(6,11,35,.15) 55%,rgba(6,11,35,.9) 100%)}
+.vB .hero h1 span:nth-child(2) em{background:linear-gradient(95deg,#fff 10%,#9BF5DF 60%,#37D2AF 100%);-webkit-background-clip:text;background-clip:text;color:transparent}
+/* collage */
+.vB .col{background:radial-gradient(40% 45% at 50% 50%,rgba(55,210,175,.22),transparent 70%),radial-gradient(35% 40% at 8% 20%,rgba(27,59,143,.55),transparent 70%),radial-gradient(35% 40% at 92% 85%,rgba(39,174,143,.35),transparent 70%),linear-gradient(180deg,#060B23 0%,#0A1538 50%,#060B23 100%);color:#fff}
+.vB .col .eb{color:#fff}
+.vB .col .ct p{color:rgba(255,255,255,.72)}
+.vB .col .btn.k span,.vB .col .btn.k i{background:#fff;color:var(--navy)}
+.vB .col .tl{background:#0A1538}
+.vB .col .tl::after{content:"";position:absolute;inset:0;background:linear-gradient(180deg,transparent 45%,rgba(6,11,35,.55) 80%,rgba(55,210,175,.55));mix-blend-mode:normal;pointer-events:none;transition:opacity .5s}
+.vB .col .tl:hover::after{opacity:0}
+/* disciplinas */
+.vB .it .im{position:relative}
+.vB .it .im::after{content:"";position:absolute;inset:0;background:linear-gradient(180deg,rgba(0,0,0,0) 35%,rgba(28,28,28,.45) 65%,rgba(6,11,35,.75) 85%,rgba(39,174,143,.9));opacity:.0;transition:opacity .6s}
+.vB .it:hover .im::after{opacity:1}
+.vB .it .im img{filter:grayscale(1) contrast(1.05)}
+/* horarios */
+.vB .day{background:radial-gradient(38% 55% at 26% 55%,rgba(55,210,175,.2),transparent 70%),radial-gradient(40% 50% at 100% 0%,rgba(27,59,143,.5),transparent 70%),linear-gradient(180deg,#060B23,#0A1640 60%,#060B23)}
+.vB #arc{stroke:url(#ga)}
+.vB .clk .t b{background:linear-gradient(180deg,#fff 30%,#9BF5DF);-webkit-background-clip:text;background-clip:text;color:transparent}
+/* membresías */
+.vB .pl{background:linear-gradient(180deg,#FAFAF8,#F1F6F3)}
+.vB .pl.top{background:radial-gradient(110% 70% at 100% 0%,rgba(55,210,175,.38),transparent 60%),radial-gradient(80% 60% at 0% 100%,rgba(27,59,143,.55),transparent 70%),linear-gradient(165deg,#0B1A4A,#060B23 70%);border-color:transparent;box-shadow:0 30px 60px -30px rgba(6,11,35,.6)}
+.vB .pl.top .pr b{background:linear-gradient(180deg,#9BF5DF,#37D2AF);-webkit-background-clip:text;background-clip:text;color:transparent}
+/* app */
+.vB .app{background:radial-gradient(40% 50% at 25% 50%,rgba(55,210,175,.28),transparent 70%),linear-gradient(180deg,#E9E8E3,#E3EFEA)}
+/* team */
+.vB .team::after{background:linear-gradient(135deg,rgba(6,11,35,.75) 0%,rgba(6,11,35,.35) 50%,rgba(39,174,143,.45) 100%)}
+/* footer */
+.vB footer{background:radial-gradient(55% 45% at 50% 100%,rgba(55,210,175,.3),transparent 70%),radial-gradient(45% 40% at 0% 0%,rgba(27,59,143,.45),transparent 70%),var(--navy)}
+.vB footer h2 span+span{background:linear-gradient(95deg,#37D2AF,#9BF5DF 60%,#fff);-webkit-background-clip:text;background-clip:text;color:transparent}
+@media (max-height:760px) and (min-width:861px){.dis .head p{display:none}.dis h2{font-size:calc(clamp(36px,4.4vw,64px) * var(--fz,1))}.dis .st{gap:18px}.it .im{aspect-ratio:16/9}.it{width:clamp(290px,min(42vw,calc((100svh - 330px)*1.6)),620px);gap:10px}}
+</style>
+</head>
+<body class="vB">
+<div id="pre"><div><div>Majahua</div><div class="mono">Fitness Industry · Zihuatanejo</div></div><b id="pct">0</b></div>
+<div class="grain"></div>
+
+<svg width="0" height="0" style="position:absolute" aria-hidden="true"><symbol id="mjlogo" viewBox="0 0 1232.87 360.45"><g fill="var(--lm,#37d2af)"><path d="m193.54,312.87h39.5v9.95h-26.55v9.350h24.77v10.01h-24.77v17.26h-12.96v-46.57Z"/><path d="m256.97,312.87v46.57h-12.98v-46.57h12.98Z"/><path d="m283.29,322.82h-16.03v-9.95h44.96v9.95h-15.960v36.62h-12.98v-36.62Z"/><path d="m322.58,359.44v-46.57h15.3c13.01,20.2,16.22,25.18,19.22,30.94h.16c-.46-4.58-.4-13.47-.4-21.16v-9.78h11.82v46.57h-14.36c-3.82-6.43-17.49-28.55-20.18-33.92h-.15c.41,5.62.41,12.150.41,20.61v13.32h-11.82Z"/><path d="m422.24,340.38h-25.56v9.06h28.49l-1.47,10h-39.96v-46.57h39.88v10.01h-26.94v7.49h25.56v10.01Z"/><path d="m446,345.41c1.21,3.58,4.13,5.95,11.3,5.95,6.55,0,8.33-1.86,8.33-4.49,0-2.82-1.95-4.380-11.21-5.96-16.83-2.88-19.62-8.41-19.62-14.61,0-9.47,9.14-14.37,20.72-14.37,16.1,0,20.99,8.05,21.54,13.89h-12.89c-.59-2.11-2.02-4.86-8.97-4.86-4.92,0-7.22,1.54-7.22,4.09,0,2.39,1.94,3.49,10.09,4.97,17.92,3.23,20.85,8.63,20.85,15.49,0,8.35-6.68,14.89-22.7,14.89-15.13,0-21.81-6.62-23.21-14.98h12.98Z"/><path d="m500.98,345.41c1.21,3.58,4.13,5.95,11.3,5.95,6.55,0,8.33-1.86,8.33-4.49,0-2.82-1.95-4.38-11.21-5.96-16.83-2.88-19.62-8.41-19.62-14.61,0-9.47,9.14-14.37,20.72-14.37,16.1,0,20.99,8.05,21.54,13.89h-12.89c-.59-2.11-2.02-4.86-8.97-4.86-4.92,0-7.22,1.54-7.22,4.090,0,2.39,1.94,3.49,10.09,4.97,17.92,3.23,20.85,8.63,20.85,15.49,0,8.35-6.68,14.89-22.7,14.89-15.13,0-21.81-6.62-23.21-14.98h12.98Z"/><path d="m580.89,312.87v46.57h-12.98v-46.57h12.98Z"/><path d="m595.99,359.44v-46.57h15.3c13.01,20.2,16.22,25.18,19.22,30.94h.16c-.46-4.58-.4-13.47-.4-21.16v-9.78h11.82v46.57h-14.36c-3.82-6.43-17.49-28.55-20.18-33.92h-.15c.41,5.62.41,12.15.41,20.61v13.32h-11.82Z"/><path d="m657.15,312.87h22.02c16.12,0,24.7,10.27,24.7,22.47,0,14.8-11.01,24.09-24.95,24.09h-21.78v-46.57Zm12.98,36.89h7.22c8.26,0,12.79-4.56,12.790-14.08,0-7.94-3.79-13.07-12.73-13.19h-7.28v27.27Z"/><path d="m728.5,312.87v26.44c0,8.98,4.54,11.33,9.9,11.33s9.16-2.4,9.16-11.33v-26.44h12.98v26.82c0,13.83-7.9,20.76-22.48,20.76s-22.55-6.27-22.55-20.6v-26.97h12.99Z"/><path d="m782.7,345.41c1.21,3.58,4.13,5.95,11.3,5.95,6.55,0,8.33-1.86,8.33-4.49,0-2.82-1.95-4.38-11.21-5.96-16.83-2.88-19.62-8.41-19.62-14.61,0-9.47,9.14-14.37,20.72-14.37,16.1,0,20.99,8.05,21.54,13.89h-12.89c-.59-2.11-2.02-4.86-8.97-4.86-4.92,0-7.22,1.54-7.22,4.09,0,2.39,1.94,3.49,10.09,4.97,17.92,3.23,20.85,8.63,20.85,15.49,0,8.35-6.68,14.89-22.7,14.89-15.13,0-21.81-6.62-23.21-14.98h12.98Z"/><path d="m838.49,322.82h-16.03v-9.95h44.96v9.95h-15.96v36.62h-12.98v-36.62Z"/><path d="m890.66,342.03v17.41h-12.82v-46.57h26.62c11.18,0,17.29,5.53,17.29,13.43,0,6.07-3.63,9.55-8.06,11.03,1.85.8,6.85,2.63,6.85,10.94v2.41c0,3.02-.05,6.5.61,8.76h-13.23c-.8-2.03-.94-4.68-.94-9.77v-1.53c0-4.26-1.5-6.11-7.89-6.11h-8.44Zm0-9.25h10.79c4.92,0,7.09-1.78,7.09-5.31,0-3.32-2.18-5.26-7.04-5.26h-10.84v10.57Z"/><path d="m947.27,359.44v-16.37c0-.68-.2-1.02-.61-1.64l-19.21-28.56h15.38c4.26,7.06,9.25,15.13,11.51,19.72,2.36-4.51,7.54-12.6,11.82-19.72h14.06l-19.6,29.08c-.27.4-.29.7-.29,1.33v16.16h-13.04Z"/></g><g fill="currentColor"><path d="m381.08,92.52h-23.32l-71.91,176.62h109.88l-11.56-26.18h-60.34c16.23-37.59,30.41-74.6,45.59-112.67,18.99,46.11,36.21,91.74,55.72,137.33l.76,1.52h27.13l-71.95-176.62Z"/><path d="m490.01,92.52v25.94h28.12v62.25c0,32-22.32,62.49-57.77,65.28l-2.28.24v22.91h2.57c50.4,0,82.56-45.35,82.56-88.43v-88.19h-53.2Z"/><path d="m822.12,92.52v37.3l-74.71,33.23v-70.53h-25.08v176.62h25.08v-30.49l74.71-33.52v64h25.08V92.52h-25.08Zm0,84.41l-74.71,33.28v-18.890l74.71-33.04v18.65Z"/><path d="m989.06,215.13c-3.47-2.22-7.57-5.44-11.61-9.51-1.62,19.22-16.51,37.35-37.26,37.35-22.84,0-37.5-20.17-37.5-40.85v-109.59h-25.08v109.59c0,32.52,24.03,67.03,62.58,67.03,30.55,0,51.87-21.92,59.34-47.1l-10.47-6.91Z"/><path d="m632.63,92.52h-23.32l-71.9,176.62h109.88l-11.56-26.18h-60.34c16.23-37.59,30.41-74.6,45.59-112.67,18.99,46.11,36.21,91.74,55.73,137.33l.76,1.52h27.12l-71.95-176.62Z"/><path d="m1165.65,269.15h-27.08l-.76-1.52c-19.51-45.59-36.74-91.22-55.77-137.330-15.18,38.06-29.36,75.08-45.54,112.67h60.29l11.61,26.18h-109.93l14.32-35.17.57-1.37,53.73-131.93,3.33-8.14h23.27l3,7.39,68.95,169.24Z"/><path d="m252.45,269.15h27.13l-71.67-176.62-1.43-.95h-32.12l-1.48.95-30.17,63.58-30.17-63.58-1.48-.95h-37.97l-1.43.95L0,269.150h27.13L92.65,108.67l36.4,76.26-39.97,84.22h27.13l.1-.24h52.49v-.71l.43.95h27.13l-39.970-84.22,33.26-69.68,62.82,153.9Zm-123.25-27.22l13.51-28.36,13.56,28.36h-27.08Z"/></g><path fill="var(--lm,#37d2af)" d="m1152.31,81.68c-3.51-.55-6.89-1.01-10.17-1.33,17.76,5.34,35.28,16.61,45.92,38.96l-12.35-3.31s29.87,25.76,15.95,62.38c-.88-.05-.09,0-.97-.05-3.61-18.17-22.8-45.59-93.32-91.73l-25.62.05c-33.57,8.05-59.56,49.45-59.56,49.45-5.36,11.32-9.3,20.88-12.12,28.94-9.39,26.5-6.84,36.39-6.84,36.39,0,0-9.94-6.26-17.25-17.48-5.97-9.2-10.17-21.67-5.73-36.71,1.71-5.84,3.65-10.76,5.73-14.81,1.57-3.04,3.19-5.66,4.81-7.87,3.7-5.15,7.4-8.19,10.36-9.98-4.07,1.79-9.62,4.6-15.17,8.46-1.11.74-2.27,1.56-3.38,2.44-3.14,2.48-1.99-2.9,3.38-11.04,4.25-6.49,11.28-14.77,20.81-22.13,6.01-4.65,13.09-8.97,21.13-12.28-8.97,1.56-18.91,4-29.5,8.1-3.7,1.43-7.21,2.81-10.59,4.19-.6.18-1.25.46-1.85.69-27.56,11.36-43.65,21.07-52.39,29.21.32-14.12,4.21-30.13,17.3-41.82,26.96-24.01,49.11-20.33,52.390-19.64-1.94-.87-10.77-4.23-22.24-.51-13.04,4.19,27.61-21.76,64.23-10.03,22.2,7.08,34.41,16.98,41.06,24.75.28-.18.14-.09.42-.28-12.12-18.45-41.9-50.28-102.99-51.75,0,0,12.49-27.19,46.52-21.16,9.06,1.61,16.88,5.57,23.58,10.44,0,0-2.13-7.82-8.05-11.45-5.32-3.27,43.75,1.56,48.28,63.62,2.17-22.27,10.73-53.59,41.3-61.87l-6.2,11.27c1.71-1.1,46.06-29.58,73.11,8.42,0,0-48.6,3.08-89.25,42.69,19.51-13.57,49.99-27.1,85.6-15.73l-16.88,7.31s71.72,2.39,59.75,68.82c0,0-37.13-37.030-79.22-43.61Z"/></symbol></svg>
+<nav id="nav">
+  <a href="#top" class="lg" aria-label="Majahua Fitness Industry, inicio"><svg viewBox="0 0 1232.87 360.45" role="img" aria-hidden="true"><use href="#mjlogo"/></svg></a>
+  <ul><li><a href="#entrena">Entrena</a></li><li><a href="#horarios">Horarios</a></li><li><a href="#membresias">Membresías</a></li><li><a href="#app">Mi Majahua</a></li><li><a href="#faq">FAQ</a></li></ul>
+  <a class="btn r" href="#visita"><span>Agenda tu visita</span><i><svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M4 12L12 4M6 4h6v6"/></svg></i></a>
+</nav>
+
+<header class="hero" id="top">
+  <div class="st">
+    <div class="ph" id="ph"><img class="on" src="/f/run-l.jpg" srcset="/f/run-l.jpg 1536w, /f/run-s.jpg 2560w" sizes="100vw" fetchpriority="high" alt="Socia de Majahua corriendo en la pista techada del gimnasio" style="object-position:60% 40%"><img class="" src="/f/box-l.jpg" srcset="/f/box-l.jpg 1536w, /f/box-s.jpg 2560w" sizes="100vw" fetchpriority="low" alt="Socia haciendo desplantes con barra en el box de CrossFit" style="object-position:50% 35%" aria-hidden="true"><img class="" src="/f/squat-l.jpg" srcset="/f/squat-l.jpg 1536w, /f/squat-s.jpg 2560w" sizes="100vw" fetchpriority="low" alt="Socia entrenando sentadilla con barra" style="object-position:45% 40%" aria-hidden="true"><img class="" src="/f/bench-l.jpg" srcset="/f/bench-l.jpg 1536w, /f/bench-s.jpg 2560w" sizes="100vw" fetchpriority="low" alt="Socio haciendo press de banca" style="object-position:35% 50%" aria-hidden="true"><img class="" src="/f/gym1-l.jpg" srcset="/f/gym1-l.jpg 1536w, /f/gym1-s.jpg 2560w" sizes="100vw" fetchpriority="low" alt="Área de máquinas del gimnasio Majahua" style="object-position:50% 50%" aria-hidden="true"></div>
+    <div class="cap" id="cap">
+      <h1><span><em>Tu mejor versión</em></span><span><em>empieza aquí</em></span></h1>
+      <div class="row">
+        <span class="mono">Gym · CrossFit<br>Protein Bar<br>Zihuatanejo, Gro.</span>
+        <p>El gimnasio de Zihuatanejo para quien empieza de cero y para quien va por su siguiente marca.</p>
+        <a class="btn" href="#membresias"><span>Ver membresías</span><i><svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M4 12L12 4M6 4h6v6"/></svg></i></a>
+      </div>
+    </div>
+  </div>
+</header>
+
+<section class="about w">
+  <div class="grid">
+    <div class="eb"><b>01</b><i></i><span>Quiénes somos</span></div>
+    <p id="man">No importa desde dónde empiezas. En Majahua medimos el progreso, no el punto de partida. Cada repetición cuenta y cada día que vuelves es una victoria.</p>
+  </div>
+  <div class="facts">
+    <div><b>16</b><span>horas abierto de lunes a viernes, de 6:00 a 22:00</span></div>
+    <div><b>5</b><span>clases guiadas de CrossFit al día</span></div>
+    <div><b>3</b><span>disciplinas: gym, CrossFit y protein bar</span></div>
+    <div><b>L–S</b><span>abierto de lunes a sábado, sábados de 8:00 a 20:00</span></div>
+  </div>
+</section>
+
+
+
+<section class="col" id="comunidad" aria-label="Comunidad">
+  <div class="tiles"><figure class="tl g" data-sp="0.25" style="left:3%;top:10%;width:14vw;--w:14vw;aspect-ratio:3/4"><img src="/f/plate-m.jpg" alt="" style="object-position:50% 30%"></figure><figure class="tl g" data-sp="-0.2" style="left:17%;top:31%;width:11vw;--w:11vw;aspect-ratio:4/5"><img src="/f/squat-m.jpg" alt="" style="object-position:40% 40%"></figure><figure class="tl " data-sp="0.15" style="left:4%;top:53%;width:15vw;--w:15vw;aspect-ratio:1/1"><img src="/f/bench-m.jpg" alt="" style="object-position:30% 50%"></figure><figure class="tl g" data-sp="-0.25" style="left:18%;top:74%;width:10vw;--w:10vw;aspect-ratio:4/5"><img src="/f/dumb-m.jpg" alt="" style="object-position:50% 50%"></figure><figure class="tl " data-sp="0.35" style="left:72%;top:9%;width:12vw;--w:12vw;aspect-ratio:4/5"><img src="/f/legext-m.jpg" alt="" style="object-position:50% 45%"></figure><figure class="tl g" data-sp="-0.15" style="left:85%;top:28%;width:12vw;--w:12vw;aspect-ratio:3/4"><img src="/f/box-m.jpg" alt="" style="object-position:45% 50%"></figure><figure class="tl " data-sp="0.2" style="left:71%;top:52%;width:14vw;--w:14vw;aspect-ratio:3/4"><img src="/f/neon-m.jpg" alt="" style="object-position:40% 45%"></figure><figure class="tl g" data-sp="-0.3" style="left:86%;top:73%;width:10vw;--w:10vw;aspect-ratio:4/5"><img src="/f/curl-m.jpg" alt="" style="object-position:30% 50%"></figure></div>
+  <div class="st"><div class="ct rv"><div class="eb"><b>02</b><i></i><span>Comunidad</span></div><h2>Aquí nadie<br>entrena <span class="o">solo</span></h2><p>Coaches que corrigen tu técnica, clases guiadas y socios que te esperan cada mañana en Zihuatanejo.</p><a class="btn k" href="#visita"><span>Ven a conocernos</span><i><svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M4 12L12 4M6 4h6v6"/></svg></i></a></div></div>
+</section>
+
+<section class="dis" id="entrena" aria-label="Disciplinas">
+  <div class="st">
+    <div class="head w"><div><div class="eb"><b>03</b><i></i><span>Disciplinas</span></div><h2>Tres formas de moverte</h2></div><p>Un mismo lugar para fuerza, condición y recuperación, con coaches que corrigen tu técnica desde el primer día.</p></div>
+    <div class="trk" id="trk"></div>
+    <div class="prg"><i id="pb"></i></div>
+  </div>
+</section>
+
+<section class="day" id="horarios" aria-label="Horarios">
+  <div class="st">
+    <div class="clk">
+      <svg viewBox="0 0 200 200" aria-hidden="true">
+        <circle cx="100" cy="100" r="92" fill="none" stroke="rgba(255,255,255,.14)" stroke-width="1"/>
+        <g id="mk"></g>
+        <defs><linearGradient id="ga" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#9BF5DF"/><stop offset=".5" stop-color="#37D2AF"/><stop offset="1" stop-color="#2F6FE0"/></linearGradient></defs><circle id="arc" cx="100" cy="100" r="92" fill="none" stroke="#37D2AF" stroke-width="2" pathLength="1" stroke-dasharray="0 1" transform="rotate(-90 100 100)"/>
+      </svg>
+      <div class="t"><b id="tm">6:00</b><span class="mono" id="td">Abre el gym</span></div>
+    </div>
+    <div>
+      <div class="eb"><b>04</b><i></i><span>Lunes a viernes</span></div>
+      <h2>Un día en Majahua</h2>
+      <ul class="ev" id="ev"></ul>
+    </div>
+  </div>
+</section>
+
+<section class="sec w" id="membresias">
+  <div class="sh rv"><div class="eb"><b>05</b><i></i><span>Membresías</span></div><h2>Elige cómo entrenas</h2><p>Todas incluyen clases guiadas de CrossFit, corrección técnica y Open Box.</p></div>
+  <div class="plans" id="plans"></div>
+  <p class="mono fine">Precios de muestra tomados del sitio actual, pendientes de confirmar.</p>
+</section>
+
+<section class="app" id="app">
+  <div class="grid w">
+    <div class="pw"><div class="phone" aria-hidden="true">
+      <div class="sc on" data-s="0"><div class="mono">Hola, Andrea</div><h4>Tu pase</h4><div class="qr"><svg viewBox="0 0 29 29" id="qr" shape-rendering="crispEdges"></svg></div><div class="kv"><span>Membresía</span><b>Estándar</b></div><div class="kv"><span>Estado</span><b class="g">Activa · 12 ene</b></div></div>
+      <div class="sc" data-s="1"><div class="mono">Recepción</div><h4>Andrea Ramírez</h4><div class="kv"><span>Pago</span><b class="g">Al corriente</b></div><div class="kv"><span>Visitas este mes</span><b>14</b></div><div class="hm" id="hm"></div><div class="kv"><span>Última visita</span><b>Ayer, 19:02</b></div></div>
+      <div class="sc" data-s="2"><div class="mono">Semana 3 de 8</div><h4>Pierna y glúteo</h4>
+        <div class="ex"><div>Hip thrust<span>4 × 10 · 60 kg</span></div><u class="d"></u></div>
+        <div class="ex"><div>Sentadilla búlgara<span>3 × 12 por lado</span></div><u class="d"></u></div>
+        <div class="ex"><div>Peso muerto rumano<span>4 × 8 · 50 kg</span></div><u></u></div>
+        <div class="ex"><div>Abducción en máquina<span>3 × 15</span></div><u></u></div></div>
+    </div></div>
+    <div class="steps">
+      <div class="stp on" data-s="0"><div class="eb"><b>06</b><i></i><span>Mi Majahua</span></div><h3>Tu celular es tu llave</h3><p>Cada socio tiene un QR personal. Pagas, renuevas y consultas tu vencimiento en línea, sin filas.</p></div>
+      <div class="stp" data-s="1"><div class="eb"><b>07</b><i></i><span>Recepción</span></div><h3>Check-in en un segundo</h3><p>En la entrada se escanea el QR o se busca por nombre, y aparecen al instante el pago, las visitas y el historial del socio.</p></div>
+      <div class="stp" data-s="2"><div class="eb"><b>08</b><i></i><span>Rutinas</span></div><h3>Una rutina hecha para ti</h3><p>Quien la contrata recibe su plan semana a semana, con cada ejercicio enlazado a la biblioteca de videos de Majahua.</p></div>
+    </div>
+  </div>
+</section>
+
+<section class="team" id="team">
+  <img id="tbg" src="/f/dumb-l.jpg" alt="" aria-hidden="true">
+  <div class="glass rv">
+    <div><div class="eb"><b>09</b><i></i><span>#TeamPatotas</span></div><h2>Un plan hecho para ti</h2><p>Programa de pierna y glúteo para chicas, con seguimiento cercano y una comunidad que se empuja entre sí.</p><a class="btn" href="#visita"><span>Quiero unirme</span><i><svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M4 12L12 4M6 4h6v6"/></svg></i></a></div>
+    <div class="im"><img src="/f/squat-l.jpg" alt="Socia de #TeamPatotas entrenando sentadilla con barra" loading="lazy"></div>
+  </div>
+</section>
+
+<section class="sec w" id="faq">
+  <div class="fq">
+    <div class="eb"><b>10</b><i></i><span>Preguntas frecuentes</span></div>
+    <div class="q" id="faqs"></div>
+  </div>
+</section>
+
+<footer id="visita">
+  <div class="w">
+    <div class="cta"><div class="eb"><b>11</b><i></i><span>Visítanos</span></div><h2><span>Ven a entrenar</span><span>con nosotros</span></h2><div class="row"><p>Agenda tu visita, conoce las instalaciones y te ayudamos a elegir el plan que va contigo.</p><a class="btn" href="https://wa.me/527551301170" rel="noopener"><span>Escríbenos por WhatsApp</span><i><svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M4 12L12 4M6 4h6v6"/></svg></i></a></div></div>
+    <div class="cols">
+      <div><div class="mono">Ubicación</div>Zihuatanejo, Guerrero</div>
+      <div><div class="mono">Horario gym</div>L a V 6:00 a 22:00<br>Sábado 8:00 a 20:00</div>
+      <div><div class="mono">Contacto</div>WhatsApp 755 130 1170<br>@majahua.fit</div>
+      <div><div class="mono">Legal</div>Reglamento<br>Aviso de privacidad<br>Términos<br><span class="mono" style="color:rgba(255,255,255,.35)">Prototipo de propuesta</span></div>
+    </div>
+  </div>
+  <div class="word" aria-hidden="true"><svg viewBox="0 0 1232.87 360.45"><use href="#mjlogo"/></svg></div>
+</footer>
+
+
+<script>
+{
+const R=matchMedia('(prefers-reduced-motion: reduce)').matches;
+const cl=(v,a=0,b=1)=>Math.min(b,Math.max(a,v));
+const prog=el=>{const r=el.getBoundingClientRect();return cl(-r.top/(r.height-innerHeight))};
+const $=id=>document.getElementById(id);
+const arrow='<svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M4 12L12 4M6 4h6v6"/></svg>';
+
+// preloader
+const pre=$('pre'),pct=$('pct');
+if(R){pre.remove();document.body.classList.add('ready')}else{let n=0;const t0=performance.now();const step=t=>{n=Math.min(100,Math.round((t-t0)/9));pct.textContent=n;if(n<100)requestAnimationFrame(step);else{pre.classList.add('go');document.body.classList.add('ready');setTimeout(()=>{pre.remove();ph.querySelector('img').style.transition='none'},1700)}};requestAnimationFrame(step)}
+
+// manifesto
+const man=$('man'),key=['progreso,','victoria.','cuenta'];
+man.innerHTML=man.textContent.trim().split(/\s+/).map(w=>`<span class="${key.includes(w)?'k':''}">${w} </span>`).join('');
+const words=[...man.children];
+
+// disciplines
+const dis=[
+ {n:'Gym',m:'6:00 a 22:00',d:'Peso libre, máquinas de placas y zona de cardio.',img:'/f/hack-l.jpg'},
+ {n:'CrossFit',m:'5 clases al día',d:'Clases guiadas de una hora con corrección técnica.',img:'/f/box-l.jpg',pos:'50% 40%'},
+ {n:'Open Box',m:'Incluido',d:'Usa el box por tu cuenta cuando no hay clase.',img:'/f/gym1-l.jpg'},
+ {n:'Protein Bar',m:'Próximamente',d:'Batidos y snacks para recuperar justo después de entrenar.'}
+];
+$('trk').innerHTML=dis.map((x,i)=>`<article class="it"><span class="x"></span><div class="lb mono"><span>Servicio</span><span>00${i+1}</span></div><div class="im">${x.img?`<img src="${x.img}" alt="${x.n} en Majahua" loading="lazy"${x.pos?` style="object-position:${x.pos}"`:''}>`:`<div class="soon">Protein<br>Bar</div>`}</div><div class="lb"><h3>${x.n}</h3><span class="mono">${x.m}</span></div><p>${x.d}</p></article>`).join('');
+
+// day
+const evs=[[6,'Abre el gym',''],[7,'CrossFit','Clase'],[8.5,'CrossFit','Clase'],[12,'Happy Hour','Inicia'],[15,'Happy Hour','Termina'],[18,'CrossFit','Clase'],[19,'CrossFit','Clase'],[20,'CrossFit','Última clase'],[22,'Cierre','']];
+const fmt=h=>`${Math.floor(h)}:${String(Math.round(h%1*60)).padStart(2,'0')}`;
+$('ev').innerHTML=evs.map(e=>`<li><b>${fmt(e[0])}</b><span>${e[2]?e[2]+' · ':''}${e[1]}</span><em>Ahora</em></li>`).join('');
+const lis=[...$('ev').children];
+let mk='';for(let h=0;h<=64;h++){const a=h/64*2*Math.PI-Math.PI/2,big=h%4==0,r1=big?84:88;mk+=`<line x1="${(100+r1*Math.cos(a)).toFixed(2)}" y1="${(100+r1*Math.sin(a)).toFixed(2)}" x2="${(100+92*Math.cos(a)).toFixed(2)}" y2="${(100+92*Math.sin(a)).toFixed(2)}" stroke="rgba(255,255,255,${big?.5:.18})" stroke-width="${big?1:.6}"/>`}
+$('mk').innerHTML=mk;
+
+// plans
+const plans=[
+ {n:'Estudiantes',p:460,d:'Con credencial escolar vigente.',f:['Gym ilimitado','Zona de cardio','Programa para estudiantes','CrossFit guiado y Open Box']},
+ {n:'Estándar',p:650,d:'Acceso completo, todo el día.',f:['Gym de 6:00 a 22:00','Peso libre y máquinas','Entrenamiento Majahua','CrossFit guiado y Open Box'],top:1},
+ {n:'Happy Hour',p:500,d:'Entrena de 12:00 a 15:00.',f:['Gym en horario Happy Hour','Peso libre y máquinas','CrossFit guiado y Open Box']}
+];
+$('plans').innerHTML=plans.map((p,i)=>`<article class="pl rv${p.top?' top':''}"><div class="lb mono"><span>Plan 0${i+1}</span>${p.top?'<span class="tag">Más completo</span>':''}</div><h3>${p.n}</h3><p class="ds">${p.d}</p><div class="pr"><span class="cur">$</span><b>${p.p}</b><span class="per">MXN<br>al mes</span></div><ul>${p.f.map(x=>`<li>${x}</li>`).join('')}</ul><a class="btn ${p.top?'':'k'}" href="#visita"><span>Elegir ${p.n}</span><i>${arrow}</i></a></article>`).join('');
+
+// faq
+const faqs=[
+ ['¿Cuánto cuesta el gimnasio en Majahua?','La membresía Estándar cuesta $650 MXN al mes, Estudiantes $460 MXN y Happy Hour $500 MXN. Todas incluyen clases guiadas de CrossFit.'],
+ ['¿Qué horario tiene Majahua en Zihuatanejo?','De lunes a viernes de 6:00 a 22:00 y sábados de 8:00 a 20:00. CrossFit a las 7:00, 8:30, 18:00, 19:00 y 20:00.'],
+ ['¿Necesito experiencia para entrar a CrossFit?','No. Las clases son guiadas y los coaches adaptan técnica y cargas a tu nivel desde el primer día.'],
+ ['¿Qué necesito para la membresía de estudiante?','Credencial escolar vigente al inscribirte y en cada pago mensual.'],
+ ['¿Ofrecen entrenamiento personalizado?','Sí. #TeamPatotas se enfoca en pierna y glúteo, y pronto podrás contratar una rutina personalizada desde tu cuenta.']
+];
+$('faqs').innerHTML=faqs.map((f,i)=>`<details><summary><small>0${i+1}</small>${f[0]}<i></i></summary><p>${f[1]}</p></details>`).join('');
+
+// qr + heat
+let q='';const rnd=(s=>()=>(s=(s*9301+49297)%233280)/233280)(11);
+const fd=(x,y,o)=>x>=o[0]&&x<o[0]+7&&y>=o[1]&&y<o[1]+7;
+for(let y=0;y<29;y++)for(let x=0;x<29;x++){const o=[[0,0],[22,0],[0,22]].find(o=>fd(x,y,o));let on;if(o){const a=x-o[0],b=y-o[1];on=a==0||b==0||a==6||b==6||(a>1&&a<5&&b>1&&b<5)}else on=rnd()>.5;if(on)q+=`<rect x="${x}" y="${y}" width="1" height="1"/>`}
+$('qr').innerHTML=`<g fill="#0B0F1E">${q}</g>`;
+$('hm').innerHTML=Array.from({length:28},()=>{const r=rnd();return `<i class="${r>.55?'a':r>.4?'b':''}"></i>`}).join('');
+
+// scroll
+const nav=$('nav'),hero=document.querySelector('.hero'),ph=$('ph'),disS=document.querySelector('.dis'),trk=$('trk'),pb=$('pb'),day=document.querySelector('.day'),arc=$('arc'),tm=$('tm'),td=$('td'),about=document.querySelector('.about'),team=$('team'),tbg=$('tbg');
+const steps=[...document.querySelectorAll('.stp')],scs=[...document.querySelectorAll('.sc')];
+const dark=[hero,day,document.querySelector('footer')];
+const clamp_i=()=>Math.min(innerWidth,innerHeight)*.06;const cap=$('cap');
+const colS=document.querySelector('.col'),tls=[...document.querySelectorAll('.col .tl')];
+const fitPh=()=>{const ph2=document.querySelector('.phone');if(ph2&&innerWidth>860)ph2.style.setProperty('--k',Math.min(1,(innerHeight-190)/591).toFixed(3))};fitPh();addEventListener('resize',fitPh);
+function frame(){
+  {const r=colS.getBoundingClientRect(),c=(r.top+r.height/2-innerHeight/2);if(!R){const H=colS.offsetHeight,pd=Math.max(40,innerHeight*.06);tls.forEach(t=>{const y=t.offsetTop,h=t.offsetHeight;let d=c*+t.dataset.sp*-.45;d=Math.max(pd-y,Math.min(H-pd-h-y,d));t.style.transform=`translate3d(0,${d}px,0)`})}}
+  nav.classList.toggle('scr',scrollY>40);nav.classList.toggle('on',![...dark,...(document.body.classList.contains('vB')?[colS]:[])].some(b=>{const r=b.getBoundingClientRect();return r.top<=40&&r.bottom>40}));
+  const h=R?0:cl(scrollY/innerHeight),e=h;
+  ph.style.setProperty('--dk',(e*.55).toFixed(3));ph.style.setProperty('--py',`${-h*4}%`);ph.style.setProperty('--s',document.body.classList.contains('ready')?1.1+e*.04:1.16);
+  
+  const ar=about.getBoundingClientRect(),m=R?1:cl((innerHeight*.85-ar.top)/(ar.height*.7));
+  const n=Math.floor(m*words.length);words.forEach((w,i)=>w.classList.toggle('on',i<n));
+  const p=prog(disS),max=Math.max(0,trk.scrollWidth-innerWidth);trk.style.transform=`translateX(${-p*max}px)`;pb.style.setProperty('--p',p);
+  const d=prog(day),hr=6+16*d;arc.setAttribute('stroke-dasharray',`${d} 1`);
+  let ix=0;evs.forEach((x,i)=>{if(hr>=x[0]-.01)ix=i});
+  tm.textContent=fmt(Math.floor(hr*4)/4);td.textContent=(evs[ix][2]?evs[ix][2]+' · ':'')+evs[ix][1];
+  lis.forEach((li,i)=>{li.classList.toggle('now',i==ix);li.classList.toggle('past',i<ix)});
+  const tr=team.getBoundingClientRect(),tp=cl(1-(tr.top+tr.height/2)/(innerHeight+tr.height/2),-1,1);
+  tbg.style.setProperty('--y',`${tp*-8}%`);tbg.style.setProperty('--bl',`${cl(tp*2+.6)*6}px`);
+}
+let tk=0;addEventListener('scroll',()=>{if(!tk){tk=1;requestAnimationFrame(()=>{frame();tk=0})}},{passive:true});
+const sizeDis=()=>{const max=Math.max(0,trk.scrollWidth-innerWidth);disS.style.height=Math.round(innerHeight*1.2+max)+'px'};sizeDis();addEventListener('resize',sizeDis);addEventListener('load',sizeDis);
+addEventListener('resize',frame);frame();
+{const hs=[...ph.querySelectorAll('img')];let hi=0;if(hs.length>1&&!matchMedia('(prefers-reduced-motion: reduce)').matches)setInterval(()=>{if(document.hidden)return;hs[hi].classList.remove('on');hi=(hi+1)%hs.length;hs[hi].classList.add('on')},5500)}
+
+const so=new IntersectionObserver(es=>es.forEach(en=>{if(en.isIntersecting){const s=en.target.dataset.s;steps.forEach(x=>x.classList.toggle('on',x.dataset.s==s));scs.forEach(x=>x.classList.toggle('on',x.dataset.s==s))}}),{rootMargin:'-45% 0px -45% 0px'});
+steps.forEach(s=>so.observe(s));
+const ro=new IntersectionObserver(es=>es.forEach(en=>{if(en.isIntersecting){en.target.classList.add('in');ro.unobserve(en.target)}}),{threshold:.12});
+document.querySelectorAll('.rv').forEach(el=>ro.observe(el));
+}
+</script>
+<a href="/" id="mj-menu" style="position:fixed;right:18px;bottom:18px;z-index:2147483647;background:#060B23;color:#fff;font:600 14px/1 Geist,system-ui,sans-serif;padding:12px 18px;border-radius:99px;text-decoration:none;box-shadow:0 8px 24px -8px rgba(6,11,35,.5);border:1px solid rgba(55,210,175,.5)">← Menú</a>
+</body>
+</html>
